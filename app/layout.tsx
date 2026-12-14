@@ -1,12 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { edition } from "./edition";
+import { personJsonLd, serializeJsonLd, websiteJsonLd } from "./seo";
+import { absoluteUrl, siteUrl } from "./site";
+import { VisitCounter } from "./_components/visit-counter";
 import "./globals.css";
 
-const blackletter = localFont({
-  src: "./fonts/blackletter.woff2",
-  variable: "--blackletter",
+const masthead = localFont({
+  src: "./fonts/abril-fatface.woff2",
+  variable: "--masthead",
+  weight: "400",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 const display = localFont({
   src: [
@@ -27,42 +32,102 @@ const body = localFont({
   display: "swap",
 });
 
-const { description, socialImage } = edition.seo;
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const publicUrl = process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : undefined);
-const siteUrl = publicUrl ? URL.parse(publicUrl) : null;
-if (publicUrl && (!siteUrl || !["https:", "http:"].includes(siteUrl.protocol) || siteUrl.username || siteUrl.password)) {
-  throw new Error("SITE_URL must be an HTTP(S) URL without credentials.");
-}
-const socialUrl = siteUrl ? new URL(socialImage.src, siteUrl).href : socialImage.src;
+const { description, socialImage, title } = edition.seo;
+const socialImageUrl = absoluteUrl(socialImage.src);
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [personJsonLd(), websiteJsonLd()],
+};
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: `${edition.name} | Independent Portfolio Edition`,
+  title: {
+    default: title,
+    template: `%s | ${edition.name}`,
+  },
   description,
-  robots: { index: false, follow: true },
-  openGraph: { title: edition.paper, description, type: "website" },
-  twitter: { card: "summary_large_image", title: edition.paper, description },
+  applicationName: edition.name,
+  authors: [{ name: edition.name, url: absoluteUrl("/") }],
+  creator: edition.name,
+  publisher: edition.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "profile",
+    siteName: edition.name,
+    locale: "en_US",
+    title,
+    description,
+    url: "/",
+    firstName: "Preshak",
+    lastName: "Bhattarai",
+    username: "preshack",
+    images: [
+      {
+        url: socialImageUrl,
+        width: socialImage.width,
+        height: socialImage.height,
+        alt: socialImage.alt,
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [
+      {
+        url: socialImageUrl,
+        width: socialImage.width,
+        height: socialImage.height,
+        alt: socialImage.alt,
+      },
+    ],
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#e6d8b5",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
-      className={`${blackletter.variable} ${display.variable} ${body.variable}`}
+      className={`${masthead.variable} ${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <meta property="og:image" content={socialUrl} />
-        <meta property="og:image:width" content={String(socialImage.width)} />
-        <meta property="og:image:height" content={String(socialImage.height)} />
-        <meta property="og:image:alt" content={socialImage.alt} />
-        <meta name="twitter:image" content={socialUrl} />
-        <meta name="twitter:image:alt" content={socialImage.alt} />
-      </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
+        />
+        <VisitCounter />
+        {children}
+      </body>
     </html>
   );
 }

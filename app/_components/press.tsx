@@ -74,10 +74,10 @@ export function ScrollReveals() {
 }
 
 const ticker = [
-  "Let’s build something",
+  edition.role,
   edition.availability,
-  "Get in touch",
-  "Good ideas deserve good execution",
+  edition.location,
+  "Models that see through floods, fakes and language barriers",
 ];
 
 export function RunningPress() {

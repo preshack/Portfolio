@@ -18,10 +18,33 @@ export function PencilMark({ shape }: { shape: "circle" | "underline" | "arrow" 
   );
 }
 
-export function Fingerprint() {
+export function OfficialSeal() {
   return (
-    <svg className="portrait-fingerprint" viewBox="0 0 38 47" aria-hidden="true">
-      <path d="M2 20C3 9 10 3 19 2s17 6 17 17c0 7-2 13-4 19M2 26c2-2 3-6 4-10C8 9 13 6 19 6c8-1 14 6 13 15-.3 7-3 15-7 21M3 32c4-4 5-8 6-14 1-5 5-8 10-8 6-1 10 4 10 11-1 8-4 16-9 23M5 36c4-4 7-11 8-17 .7-3 3-5 6-5 4-.2 7 3 6 8-1 8-5 15-10 22M8 40c5-5 8-12 9-20 .3-3 5-3 4 1-1 8-5 16-10 22m17 .1c6-8 8-15 9-23" />
+    <svg
+      className="official-seal"
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label="Preshak Bhattarai portfolio seal, established 2026"
+    >
+      <defs>
+        <path
+          id="seal-ring"
+          d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
+        />
+      </defs>
+      <circle cx="50" cy="50" r="47" />
+      <circle cx="50" cy="50" r="42.5" />
+      <circle cx="50" cy="50" r="27" />
+      <text className="seal-ring-text">
+        <textPath href="#seal-ring" startOffset="2%">
+          PRESHAK BHATTARAI · PORTFOLIO EDITION · 2026 ·
+        </textPath>
+      </text>
+      <text className="seal-monogram" x="50" y="56">
+        PB
+      </text>
+      <path className="seal-star" d="m50 25 1.8 5.2L57 32l-5.2 1.8L50 39l-1.8-5.2L43 32l5.2-1.8Z" />
+      <path className="seal-star" d="m50 61 1.8 5.2L57 68l-5.2 1.8L50 75l-1.8-5.2L43 68l5.2-1.8Z" />
     </svg>
   );
 }

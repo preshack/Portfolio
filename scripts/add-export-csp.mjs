@@ -51,7 +51,8 @@ for (const page of pages) {
     "style-src-attr 'unsafe-inline'",
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self'",
+    // Keep the counter host in sync with app/visits.ts.
+    "connect-src 'self' https://abacus.jasoncameron.dev",
     "base-uri 'none'",
     "form-action 'none'",
   ].join("; ");

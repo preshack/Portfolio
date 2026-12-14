@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { edition, featuredProject, frontPageDispatch } from "../edition";
+import { edition, familyName, featuredProject, frontPageDispatch, givenName } from "../edition";
 import { Dateline } from "./press";
 
 // This runs before React hydrates so the intro can cover the first paint.
@@ -156,24 +156,41 @@ function PrintedPageFace({ printedAt }: { printedAt: string }) {
         <div className="intro-print-grid">
           <figure>
             <div className="photo intro-print-portrait">
-              <Image src={edition.portrait.src} alt="" fill loading="eager" sizes="25vw" />
+              <Image
+                src={edition.portrait.src}
+                alt=""
+                width={edition.portrait.width}
+                height={edition.portrait.height}
+                loading="eager"
+                sizes="25vw"
+              />
             </div>
-            <figcaption>{edition.name} / Age: {edition.age}</figcaption>
+            <figcaption>
+              {edition.name} / {edition.role}
+            </figcaption>
           </figure>
           <div>
             <p className="intro-print-label folio rubric">Special Portfolio Edition</p>
             <p className="intro-print-headline">
-              <span className="headline-highlight">Who</span> is
+              {givenName}
               <br />
-              {edition.shortName}?
+              <span className="headline-highlight">{familyName}</span>
             </p>
+            <p className="intro-print-role">{edition.role}</p>
             <p className="intro-print-deck">{edition.frontPageDeck}</p>
             <p className="intro-print-lede">{edition.introduction}</p>
           </div>
           <div className="intro-print-dispatch">
             <p className="intro-print-label folio">✦ The Dispatch</p>
             <div className="photo intro-print-feature">
-              <Image src={featuredProject.image.src} alt="" fill loading="eager" sizes="16vw" />
+              <Image
+                src={featuredProject.image.src}
+                alt=""
+                width={featuredProject.image.width}
+                height={featuredProject.image.height}
+                loading="eager"
+                sizes="16vw"
+              />
             </div>
             <p className="intro-print-story">{frontPageDispatch.headline}</p>
             <p>{frontPageDispatch.summary}</p>
